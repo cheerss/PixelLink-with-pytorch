@@ -43,7 +43,7 @@ class PixelLinkLoss(object):
             # the smaller the wrong_input is, the bigger the loss is
             topk, _ = torch.topk(-wrong_input, self.neg_area[i].tolist()) # top_k is negative
             self.neg_pixel_weight[i][softmax_input[i, 0] <= -topk[-1]] = 1
-            self.neg_pixel_weight[i] = self.neg_pixel_weight[i] & (neg_pixel_masks[i]==1)
+            self.neg_pixel_weight[i] = self.neg_pixel_weight[i] & (neg_pixel_masks[i]==1).to(torch.uint8)
             # print("neg area should be %d" % self.neg_area[i].tolist(), end=", ")
             # print("neg area is %d" % self.neg_pixel_weight[i].sum().tolist())
         # print("pos weight %f" % torch.sum(self.pos_pixel_weight).tolist(), end="")
